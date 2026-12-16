@@ -1,6 +1,6 @@
 # OB-Company-Enrichment (Firmographics)
 
-Open, independent benchmark of company enrichment APIs on human-reviewed companies. Every tool receives the same company domain and returns five firmographic fields: headquarters, industry, employee band, founding year and LinkedIn URL. Each field is graded against verified ground truth. Tools in the code: Apollo, People Data Labs, ZoomInfo, Coresignal, CompanyEnrich, PredictLeads, Nimble, Parallel, Exa and Seltz.
+Open, independent benchmark of company enrichment APIs on human-reviewed companies. Every tool receives the same company domain and returns five firmographic fields: headquarters, industry, employee band, founding year and LinkedIn URL. Each field is graded against verified ground truth. The board has 13 setups from 10 providers: Apollo, CompanyEnrich, Exa, Firecrawl, Nimble, Parallel, People Data Labs, PredictLeads, Seltz and ZoomInfo.
 
 **Live leaderboard:** [openbenchmarks.com/company-enrichment](https://openbenchmarks.com/company-enrichment) · **Public dataset:** [`openbenchmarks/OB-Company-Enrichment-Firmographics`](https://huggingface.co/datasets/openbenchmarks/OB-Company-Enrichment-Firmographics)
 
@@ -28,12 +28,14 @@ Every tool receives the same company domains and is evaluated on five structured
 
 Baseline, not ranked: `model-only-gpt-6.3-astra`, GPT-6.3 Astra with no search tools, given the same instruction and answer schema as the research setups.
 
+Also in `tools/` but not on the current board: `coresignal`, `nimble-lite` and `seltz-companies` (Seltz's Answer endpoint).
+
 ## Dataset
 
 - **Public split:** 10 companies published on Hugging Face at [`openbenchmarks/OB-Company-Enrichment-Firmographics`](https://huggingface.co/datasets/openbenchmarks/OB-Company-Enrichment-Firmographics).
 - **Public sample:** 4 example companies are committed in [`data/sample.jsonl`](data/sample.jsonl) for offline verification (`selftest`) and schema reference.
 - **Validation split:** 200 companies, built like the private split. Available on request.
-- **Private split:** The full evaluation cohort used for the published leaderboard (spanning stable-large companies, long-tail companies, subsidiaries, and verified rebrands) is kept private so vendors cannot train on it.
+- **Private split:** The 873 companies the published leaderboard is scored on (167 stable large, 340 long tail, 187 subsidiaries and 179 verified rebrands) are kept private so vendors cannot train on them.
 
 See [`data/README.md`](data/README.md) for the file schema.
 
