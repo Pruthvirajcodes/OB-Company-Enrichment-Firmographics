@@ -28,8 +28,6 @@ Every tool receives the same company domains and is evaluated on five structured
 
 Baseline, not ranked: `model-only-gpt-6.3-astra`, GPT-6.3 Astra with no search tools, given the same instruction and answer schema as the research setups.
 
-Also in `tools/` but not on the current board: `coresignal`, `nimble-lite` and `seltz-companies` (Seltz's Answer endpoint).
-
 ## Dataset
 
 - **Public split:** 10 companies published on Hugging Face at [`openbenchmarks/OB-Company-Enrichment-Firmographics`](https://huggingface.co/datasets/openbenchmarks/OB-Company-Enrichment-Firmographics).
@@ -43,7 +41,7 @@ See [`data/README.md`](data/README.md) for the file schema.
 
 For each company, a setup scores the share of the key's fields it got right; a field the key leaves blank is not scored, and a missing answer is wrong. The success rate is the mean of those scores over the companies.
 
-Tiers come from a paired bootstrap over the companies (10,000 resamples, 95% intervals). The highest-scoring setup leads Tier 1, and every setup whose interval for its gap to the leader includes zero joins that tier; the next tier starts from the best setup left. After grading a run:
+Tiers come from a paired bootstrap over the companies (10,000 resamples, 95% intervals). The highest-scoring setup starts Tier 1, and every setup whose interval for its gap to the leader includes zero joins that tier; the next tier starts from the best setup left. After grading a run:
 
 ```sh
 .venv/bin/python -B -m judge.tiers runs/my-run/graded.json
